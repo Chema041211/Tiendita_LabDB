@@ -1,0 +1,14 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de logs y temporales
+*.log
+*.tmp
+
+# Dependencias (si usaras Composer o NPM en el futuro)
+/vendor/
+/node_modules/
+
+# Ignorar archivos locales de Docker (excepto los de configuración)
+.env
