@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  # 1. SERVICIO DE APLICACIÓN WEB (PHP/Apache)
+  app:
+    build: . # Usa el DOCKERFILE en este directorio
+    ports:
+      - "8080:80" # Mapea el puerto 80 del contenedor al 8080 de tu máquina física
+    volumes:
+      - .:/var/www/html/ # Sincroniza el código para desarrollo (si editas en la VM, se actualiza en el contenedor)
+    depends_on:
+      - db # Espera a que la DB se inicie
+
+  # 2. SERVICIO DE BASE DE DATOS (MySQL)
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      # Variables que usa MySQL para configurar la DB inicial
+      MYSQL_ROOT_PASSWORD: 'Aeoe041211.'
+      MYSQL_DATABASE: 'tiendita_db'
+      MYSQL_USER: 'php_user'
+      MYSQL_PASSWORD: 'Tienda123.' # Debe coincidir con config.php
+    volumes:
+      # Monta tu script SQL para que se ejecute y cree las tablas automáticamente
+      - ./db_setup:/docker-entrypoint-initdb.d

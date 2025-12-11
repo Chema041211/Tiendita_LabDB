@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Credenciales de la Base de Datos
-define('DB_SERVER', 'localhost');
+define('DB_SERVER', 'db');
 define('DB_USERNAME', 'php_user'); // El usuario que creamos
 define('DB_PASSWORD', 'Tienda123.'); // La clave que definimos
 define('DB_NAME', 'tiendita_db'); // El nombre de la base de datos
