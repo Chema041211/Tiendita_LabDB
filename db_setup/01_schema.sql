@@ -56,8 +56,8 @@ CREATE TABLE Detalle_Venta (
 
 -- A. Insertar Usuarios
 INSERT INTO Usuarios (usuario_id, nombre_usuario, clave_acceso, rol) VALUES 
-(1, 'vendedor1', 'hash_ejemplo_v1', 'Vendedor'),
-(2, 'admin_tienda', 'hash_ejemplo_a1', 'Admin');
+(1, 'vendedor1', 'vendedor123', 'Vendedor'),
+(2, 'admin_tienda', 'admin123', 'Admin');
 
 -- B. Insertar Productos (Inventario inicial)
 INSERT INTO Productos (nombre, precio, stock, codigo_barra) VALUES

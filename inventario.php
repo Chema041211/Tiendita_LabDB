@@ -1,6 +1,11 @@
 <?php
 // 1. Incluir el archivo de configuración para obtener la conexión ($conn)
 require_once "config.php";
+include 'session_auth.php'; // Incluye el nuevo script
+
+check_role('Admin');
+
+$conn = get_db_connection();
 
 $message = ""; // Variable para mensajes de éxito o error
 
